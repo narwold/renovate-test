@@ -15,6 +15,7 @@ GEM
       activesupport (>= 5.2, < 8)
       websocket (~> 1.2)
     concurrent-ruby (1.1.10)
+    connection_pool (3.0.3)
     database_cleaner (2.0.1)
       database_cleaner-active_record (~> 2.0.0)
     database_cleaner-active_record (2.0.1)
@@ -24,14 +25,22 @@ GEM
     docile (1.4.0)
     factory_bot (6.2.1)
       activesupport (>= 5.0.0)
-    flipper (0.22.2)
-    flipper-redis (0.22.2)
-      flipper (~> 0.22.2)
-      redis (>= 2.2, < 5)
+    flipper (1.5.1)
+      concurrent-ruby (< 2)
+      logger (< 2)
+      pstore (< 1)
+    flipper-redis (1.5.0)
+      flipper (~> 1.5.0)
+      redis (>= 3.0, < 7)
     i18n (1.10.0)
       concurrent-ruby (~> 1.0)
+    logger (1.7.0)
     minitest (5.16.1)
-    redis (4.7.1)
+    pstore (0.3.0)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
+      connection_pool
     rspec-core (3.11.0)
       rspec-support (~> 3.11.0)
     rspec-support (3.11.0)
@@ -53,13 +62,14 @@ GEM
 
 PLATFORMS
   x86_64-darwin-18
+  x86_64-linux
 
 DEPENDENCIES
   buildkite-test_collector
   database_cleaner (~> 2.0.1)
   factory_bot (~> 6.2.1)
   flipper
-  flipper-redis (~> 0.22.2)
+  flipper-redis (~> 1.5.0)
   rspec_junit_formatter (~> 0.5.1)
   shoulda-matchers (~> 5.1.0)
   simplecov
